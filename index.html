@@ -3,46 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image to Video - Local</title>
+  <title>Image to Video - Prompt Local</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <h1>Image → Video</h1>
-    <p class="subtitle">Subí una imagen y generá un video animado (todo local)</p>
+    <p class="subtitle">Subí una imagen y describí qué animación querés generar</p>
 
     <div class="upload-area" id="uploadArea">
       <input type="file" id="imageInput" accept="image/*" hidden>
       <div class="upload-content">
         <p>Arrastrá una imagen aquí o hacé clic</p>
-        <button id="selectBtn">Seleccionar imagen</button>
+        <button id="selectBtn" type="button">Seleccionar imagen</button>
       </div>
     </div>
 
     <div class="preview-section" id="previewSection" style="display: none;">
       <canvas id="canvas"></canvas>
       
-      <div class="controls">
-        <label>
-          Efecto:
-          <select id="effectSelect">
-            <option value="zoom">Zoom lento</option>
-            <option value="pan">Pan horizontal</option>
-            <option value="bounce">Bounce / Jiggle</option>
-            <option value="breathe">Respiración</option>
-            <option value="kenburns">Ken Burns</option>
-          </select>
-        </label>
-
-        <label>
-          Duración (segundos):
-          <input type="number" id="duration" value="5" min="2" max="12" step="1">
-        </label>
-
-        <button id="generateBtn">Generar Video</button>
-        <button id="downloadBtn" disabled>Descargar Video</button>
+      <div class="prompt-box">
+        <label for="promptInput">¿Qué querés animar en la imagen?</label>
+        <textarea id="promptInput" rows="2" placeholder="Ej: Zoom lento cinematográfico con lluvia y ambiente oscuro..."></textarea>
+        <div class="chips">
+          <span class="chip" data-prompt="Zoom lento con partículas mágicas brillantes">✨ Mágico</span>
+          <span class="chip" data-prompt="Terremoto intenso con chispas de fuego">🔥 Acción / Fuego</span>
+          <span class="chip" data-prompt="Movimiento suave con lluvia y tono frío">🌧️ Lluvia triste</span>
+          <span class="chip" data-prompt="Efecto viento y ondas de calor">🌊 Ondas / Viento</span>
+          <span class="chip" data-prompt="Falla glitch cyberpunk con neón">👾 Glitch</span>
+        </div>
       </div>
 
+      <div class="controls">
+        <label>
+          Duración (seg):
+          <input type="number" id="duration" value="5" min="2" max="15" step="1">
+        </label>
+
+        <button id="previewAnimBtn" type="button" class="secondary-btn">Vista previa</button>
+        <button id="generateBtn" type="button">Generar Video</button>
+        <button id="downloadBtn" type="button" disabled>Descargar Video</button>
+      </div>
+
+      <p id="detectedEffects" class="detected-tags"></p>
       <p id="status"></p>
     </div>
   </div>
