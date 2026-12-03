@@ -1,1 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to Video - Local</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Image → Video</h1>
+    <p class="subtitle">Subí una imagen y generá un video animado (todo local)</p>
 
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="imageInput" accept="image/*" hidden>
+      <div class="upload-content">
+        <p>Arrastrá una imagen aquí o hacé clic</p>
+        <button id="selectBtn">Seleccionar imagen</button>
+      </div>
+    </div>
+
+    <div class="preview-section" id="previewSection" style="display: none;">
+      <canvas id="canvas"></canvas>
+      
+      <div class="controls">
+        <label>
+          Efecto:
+          <select id="effectSelect">
+            <option value="zoom">Zoom lento</option>
+            <option value="pan">Pan horizontal</option>
+            <option value="bounce">Bounce / Jiggle</option>
+            <option value="breathe">Respiración</option>
+            <option value="kenburns">Ken Burns</option>
+          </select>
+        </label>
+
+        <label>
+          Duración (segundos):
+          <input type="number" id="duration" value="5" min="2" max="12" step="1">
+        </label>
+
+        <button id="generateBtn">Generar Video</button>
+        <button id="downloadBtn" disabled>Descargar Video</button>
+      </div>
+
+      <p id="status"></p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
